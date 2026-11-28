@@ -31,6 +31,17 @@
   to = "/coffee/"
   status = 301
 
+# Mix landing page is English and German only (DMs and replies in EN/DE), send IT/FR visitors to the English page
+[[redirects]]
+  from = "/it/mix/*"
+  to = "/mix/"
+  status = 301
+
+[[redirects]]
+  from = "/fr/mix/*"
+  to = "/mix/"
+  status = 301
+
 [[redirects]]
   from = "/it/*"
   to = "/it/404.html"

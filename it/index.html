@@ -164,6 +164,11 @@
     .pkg-item p { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
     .pkg-cta-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:32px; }
     .pkg-note { font-size:12.5px; color:var(--muted); max-width:46ch; }
+    .mix-card { display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:28px; align-items:center; background:var(--card); border:1.5px solid var(--accent); border-radius:14px; padding:24px; margin-top:16px; }
+    .mix-card img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:10px; display:block; }
+    .mix-body { display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+    .mix-body .btn { margin-top:8px; }
+    @media (max-width:720px) { .mix-card { grid-template-columns:minmax(0,1fr); } .mix-card img { max-width:320px; } }
 
     /* Newsletter (Brevo) */
     #newsletter.dark { background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -418,6 +423,16 @@
             <h3 class="pkg-name">Gold</h3>
             <p class="pkg-desc">Un album intero, costruito e pubblicato con un solo producer, dal primo beat all’ultimo mix.</p>
             <a href="#booking" class="pkg-link">Chiedi un preventivo →</a>
+          </div>
+        </div>
+
+        <div class="mix-card" id="mix">
+          <img src="../images/mix.jpg" alt="Canali del mixer in Logic, nello studio di Vaynex" loading="lazy" width="800" height="800" />
+          <div class="mix-body">
+            <span class="pkg-eyebrow">Sub-pacchetto · 1 canzone · Fino al 31 gennaio</span>
+            <h3 class="pkg-name">Mix</h3>
+            <p class="pkg-desc">Hai già registrato? Mandami le tue stems e ricevi la tua canzone mixata e masterizzata, con fino a 3 revisioni. Sto facendo una formazione professionale in mixing e mastering e imparo su canzoni vere, per questo ne prendo solo 3.</p>
+            <a href="/mix/?src=home" class="btn btn-primary">Richiedi un posto →</a>
           </div>
         </div>
 
