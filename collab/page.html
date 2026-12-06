@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0c0f14" />
+  <title>Private preview · Vaynex</title>
+  <!--OG-->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/collab/collab.css" />
+</head>
+<body>
+  <!-- Collab page template. The edge function netlify/edge-functions/collab.js serves it on /c/<code>/,
+       collab.js loads the beat from /c/<code>/data. Opened directly it has no data. -->
+  <header class="site">
+    <div class="wrap nav">
+      <a href="/" class="brand" aria-label="Vaynex"><img src="/images/logo-light.png" alt="Vaynex" /></a>
+      <span class="pill" id="pill" hidden><span class="lock" aria-hidden="true"></span><span data-t="private">Private link</span></span>
+    </div>
+  </header>
+
+  <main class="wrap" id="app">
+    <!-- Live page -->
+    <section id="live" hidden>
+      <div class="hero">
+        <img class="cover" id="cover" alt="" />
+        <div class="hero-text">
+          <div class="eyebrow" id="eyebrow"></div>
+          <h1 id="hello"></h1>
+          <p class="sub" id="sub"></p>
+          <p class="meta" id="meta"></p>
+        </div>
+      </div>
+
+      <figure class="note" id="note">
+        <figcaption id="noteLabel"></figcaption>
+        <blockquote id="noteText"></blockquote>
+      </figure>
+
+      <section class="player" id="player" aria-label="Player">
+        <div class="versions" id="versions" role="tablist"></div>
+        <div class="deck">
+          <button class="play" id="play" type="button" aria-label="Play" disabled>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>
+            <span class="spin" aria-hidden="true"></span>
+          </button>
+          <div class="wave-wrap">
+            <div class="wave loading" id="wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+              <canvas id="canvas"></canvas>
+              <div class="markers" id="markers"></div>
+              <div class="hover-time" id="hoverTime" hidden></div>
+            </div>
+            <div class="times num"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+          </div>
+        </div>
+        <p class="hint" id="hint"></p>
+      </section>
+
+      <section class="comment" aria-labelledby="cTitle">
+        <h2 id="cTitle"></h2>
+        <form id="cForm" autocomplete="off">
+          <div class="c-box">
+            <button type="button" class="chip num" id="chip"></button>
+            <textarea id="cText" rows="2" maxlength="1000"></textarea>
+          </div>
+          <div class="c-row">
+            <span class="c-help" id="cHelp"></span>
+            <button type="submit" class="send" id="send" disabled></button>
+          </div>
+        </form>
+        <ol class="c-list" id="cList"></ol>
+      </section>
+
+      <footer class="foot">
+        <p class="expiry" id="expiry"></p>
+        <p class="keep" id="keep"></p>
+      </footer>
+    </section>
+
+    <!-- Expired or unknown link -->
+    <section id="expired" class="expired" hidden>
+      <div class="hourglass" aria-hidden="true"></div>
+      <h1 id="exTitle"></h1>
+      <p id="exText"></p>
+      <a class="send" id="exBtn" href="https://ig.me/m/vaynex061" target="_blank" rel="noopener"></a>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Netlify form "collab-comment": static here so Netlify finds it at deploy, collab.js sends it after every comment,
+       Netlify mails it to Vaynex. The comment itself is stored by the edge function. -->
+  <form name="collab-comment" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="collab-comment" />
+    <input type="hidden" name="subject" data-remove-prefix value="Collab comment via vaynex.ch" />
+    <input type="hidden" name="rapper" />
+    <input type="hidden" name="beat" />
+    <input type="hidden" name="version" />
+    <input type="hidden" name="at" />
+    <input type="hidden" name="comment" />
+    <input type="hidden" name="link" />
+    <input type="hidden" name="language" />
+    <input name="bot-field" />
+  </form>
+
+  <script src="/collab/collab.js"></script>
+</body>
+</html>
