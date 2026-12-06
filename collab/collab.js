@@ -168,7 +168,7 @@
 
     $('live').hidden = false;
     $('pill').hidden = false;
-    $('cover').src = M.cover;
+    if (M.cover) $('cover').src = M.cover; else $('cover').hidden = true;
     $('hello').textContent = T.hello(M.rapper);
     $('sub').innerHTML = T.sub(M.versions[0].v, esc(M.beat));
     $('meta').textContent = [M.bpm && `${M.bpm} BPM`, M.style].filter(Boolean).join(' · ');
